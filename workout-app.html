@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#4F46E5">
+    <title>Mi Rutina Fitness</title>
+    <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIk1pIFJ1dGluYSBGaXRuZXNzIiwKICAic2hvcnRfbmFtZSI6ICJGaXRuZXNzIiwKICAic3RhcnRfdXJsIjogIi8iLAogICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLAogICJiYWNrZ3JvdW5kX2NvbG9yIjogIiNmZmZmZmYiLAogICJ0aGVtZV9jb2xvciI6ICIjNEY0NkU1IiwKICAiaWNvbnMiOiBbCiAgICB7CiAgICAgICJzcmMiOiAiZGF0YTppbWFnZS9zdmcreG1sLCUzQ3N2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxOTInIGhlaWdodD0nMTkyJyUzRSUzQ3JlY3Qgd2lkdGg9JzE5MicgaGVpZ2h0PScxOTInIGZpbGw9JyU0RjQ2RTUnLyUzRSUzQ3RleHQgeD0nNTAlMjUnIHk9JzUwJTI1JyBmb250LXNpemU9JzgwJyBmaWxsPSd3aGl0ZScgdGV4dC1hbmNob3I9J21pZGRsZScgZHk9Jy4zZW0nJTNF8J+LiyVGMCU5RiU4QiU4QiUzQy90ZXh0JTNFJTNDL3N2ZyUzRSIsCiAgICAgICJzaXplcyI6ICIxOTJ4MTkyIiwKICAgICAgInR5cGUiOiAiaW1hZ2Uvc3ZnK3htbCIKICAgIH0sCiAgICB7CiAgICAgICJzcmMiOiAiZGF0YTppbWFnZS9zdmcreG1sLCUzQ3N2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc1MTInIGhlaWdodD0nNTEyJyUzRSUzQ3JlY3Qgd2lkdGg9JzUxMicgaGVpZ2h0PSc1MTInIGZpbGw9JyU0RjQ2RTUnLyUzRSUzQ3RleHQgeD0nNTAlMjUnIHk9JzUwJTI1JyBmb250LXNpemU9JzI1MCcgZmlsbD0nd2hpdGUnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGR5PScuM2VtJyUzRfCfioskRjAlOUYlOEIlOEIlM0MvdGV4dCUzRSUzQy9zdmclM0UiLAogICAgICAic2l6ZXMiOiAiNTEyeDUxMiIsCiAgICAgICJ0eXBlIjogImltYWdlL3N2Zyt4bWwiCiAgICB9CiAgXQp9">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            padding-top: 20px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .tab {
+            padding: 12px 24px;
+            border: none;
+            background: #f3f4f6;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            white-space: nowrap;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            background: #4F46E5;
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .day-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .day-btn {
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .day-btn.active {
+            background: #4F46E5;
+            color: white;
+            border-color: #4F46E5;
+        }
+
+        .exercise-list {
+            max-height: 400px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+        }
+
+        .exercise-item {
+            padding: 12px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .exercise-item:hover {
+            background: #f9fafb;
+            border-color: #4F46E5;
+        }
+
+        .exercise-item.selected {
+            background: #EEF2FF;
+            border-color: #4F46E5;
+        }
+
+        .exercise-info {
+            flex: 1;
+        }
+
+        .exercise-name {
+            font-weight: 500;
+            margin-bottom: 3px;
+        }
+
+        .exercise-type {
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .badge-weights {
+            background: #DBEAFE;
+            color: #1E40AF;
+        }
+
+        .badge-bodyweight {
+            background: #D1FAE5;
+            color: #065F46;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #4F46E5;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #4338CA;
+        }
+
+        .btn-secondary {
+            background: #10B981;
+            color: white;
+            margin-top: 10px;
+        }
+
+        .btn-danger {
+            background: #EF4444;
+            color: white;
+            margin-top: 10px;
+        }
+
+        .routine-exercise {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            background: #f9fafb;
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+
+        .routine-exercise button {
+            padding: 6px 12px;
+            border: none;
+            background: #EF4444;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .timer-display {
+            font-size: 64px;
+            font-weight: bold;
+            text-align: center;
+            color: #4F46E5;
+            margin: 30px 0;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .timer-controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .preset-times {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .preset-btn {
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .preset-btn:hover {
+            border-color: #4F46E5;
+            background: #f9fafb;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #6b7280;
+        }
+
+        .empty-state h3 {
+            margin-bottom: 8px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h3 {
+            margin: 0;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #6b7280;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: #374151;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #4F46E5;
+        }
+
+        .exercise-detail {
+            background: #f9fafb;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 4px solid #4F46E5;
+        }
+
+        .exercise-detail-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 8px;
+        }
+
+        .exercise-detail-name {
+            font-weight: 600;
+            font-size: 16px;
+            color: #1f2937;
+        }
+
+        .exercise-detail-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .icon-btn {
+            background: white;
+            border: 1px solid #e5e7eb;
+            padding: 6px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s;
+        }
+
+        .icon-btn:hover {
+            background: #f3f4f6;
+            border-color: #4F46E5;
+        }
+
+        .exercise-detail-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .stat-item {
+            text-align: center;
+            background: white;
+            padding: 8px;
+            border-radius: 6px;
+        }
+
+        .stat-value {
+            font-size: 18px;
+            font-weight: 600;
+            color: #4F46E5;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: #6b7280;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .timer-display {
+                font-size: 48px;
+            }
+        }
+
+        .install-prompt {
+            background: #4F46E5;
+            color: white;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .install-prompt button {
+            padding: 8px 16px;
+            border: 2px solid white;
+            background: transparent;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💪 Mi Rutina Fitness</h1>
+            <p>Crea y sigue tus rutinas de ejercicio</p>
+        </div>
+
+        <div id="installPrompt" class="install-prompt" style="display: none;">
+            <div>
+                <strong>Instalar App</strong><br>
+                <small>Úsala como app nativa</small>
+            </div>
+            <button onclick="installApp()">Instalar</button>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('routines')">Rutinas</button>
+            <button class="tab" onclick="switchTab('exercises')">Ejercicios</button>
+            <button class="tab" onclick="switchTab('timer')">Cronómetro</button>
+        </div>
+
+        <!-- TAB: RUTINAS -->
+        <div id="routines" class="tab-content active">
+            <div class="card">
+                <h3 style="margin-bottom: 15px;">Selecciona el día</h3>
+                <div class="day-selector">
+                    <button class="day-btn active" onclick="selectDay('Lunes')">Lun</button>
+                    <button class="day-btn" onclick="selectDay('Martes')">Mar</button>
+                    <button class="day-btn" onclick="selectDay('Miércoles')">Mié</button>
+                    <button class="day-btn" onclick="selectDay('Jueves')">Jue</button>
+                    <button class="day-btn" onclick="selectDay('Viernes')">Vie</button>
+                    <button class="day-btn" onclick="selectDay('Sábado')">Sáb</button>
+                    <button class="day-btn" onclick="selectDay('Domingo')">Dom</button>
+                </div>
+
+                <h3 style="margin: 20px 0 15px 0;">Rutina de <span id="currentDay">Lunes</span></h3>
+                <div id="currentRoutine"></div>
+                <button class="btn btn-secondary" onclick="switchTab('exercises')">+ Añadir Ejercicios</button>
+                <button class="btn btn-danger" onclick="clearDay()">Limpiar Día</button>
+            </div>
+        </div>
+
+        <!-- MODAL: Configurar Ejercicio -->
+        <div id="exerciseModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Configurar Ejercicio</h3>
+                    <button class="close-btn" onclick="closeModal()">&times;</button>
+                </div>
+                <div id="modalExerciseName" style="color: #6b7280; margin-bottom: 20px;"></div>
+                
+                <div class="form-group">
+                    <label>Series</label>
+                    <input type="number" id="inputSets" min="1" value="3" placeholder="Ej: 3">
+                </div>
+
+                <div class="form-group">
+                    <label>Repeticiones</label>
+                    <input type="number" id="inputReps" min="1" value="10" placeholder="Ej: 10">
+                </div>
+
+                <div class="form-group">
+                    <label>Peso (kg) - Opcional</label>
+                    <input type="number" id="inputWeight" min="0" step="0.5" placeholder="Ej: 20 (dejar vacío si es sin peso)">
+                </div>
+
+                <button class="btn btn-primary" onclick="saveExerciseConfig()">Guardar</button>
+            </div>
+        </div>
+
+        <!-- TAB: EJERCICIOS -->
+        <div id="exercises" class="tab-content">
+            <div class="card">
+                <h3 style="margin-bottom: 15px;">Base de Datos de Ejercicios</h3>
+                <p style="color: #6b7280; font-size: 14px; margin-bottom: 15px;">Selecciona ejercicios para añadir a tu rutina</p>
+                
+                <div class="exercise-list" id="exerciseList"></div>
+                
+                <button class="btn btn-primary" onclick="addSelectedToRoutine()">Añadir a Rutina</button>
+            </div>
+        </div>
+
+        <!-- TAB: CRONÓMETRO -->
+        <div id="timer" class="tab-content">
+            <div class="card">
+                <h3 style="margin-bottom: 15px; text-align: center;">Temporizador de Descanso</h3>
+                
+                <div class="timer-display" id="timerDisplay">00:00</div>
+                
+                <div class="preset-times">
+                    <button class="preset-btn" onclick="setTimer(30)">30s</button>
+                    <button class="preset-btn" onclick="setTimer(60)">1m</button>
+                    <button class="preset-btn" onclick="setTimer(90)">1m 30s</button>
+                    <button class="preset-btn" onclick="setTimer(120)">2m</button>
+                    <button class="preset-btn" onclick="setTimer(180)">3m</button>
+                    <button class="preset-btn" onclick="setTimer(300)">5m</button>
+                </div>
+
+                <input type="number" id="customTime" placeholder="Segundos personalizados" min="1">
+                <button class="btn btn-secondary" onclick="setCustomTimer()">Establecer Tiempo</button>
+
+                <div class="timer-controls">
+                    <button class="btn btn-primary" id="startBtn" onclick="startTimer()">Iniciar</button>
+                    <button class="btn btn-danger" onclick="resetTimer()">Reiniciar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Base de datos de ejercicios
+        const exercises = [
+            // Con pesas
+            { name: 'Press de Banca', type: 'Pesas', category: 'Pecho', muscle: 'Pectoral' },
+            { name: 'Sentadilla con Barra', type: 'Pesas', category: 'Piernas', muscle: 'Cuádriceps' },
+            { name: 'Peso Muerto', type: 'Pesas', category: 'Piernas/Espalda', muscle: 'Espalda baja' },
+            { name: 'Press Militar', type: 'Pesas', category: 'Hombros', muscle: 'Deltoides' },
+            { name: 'Remo con Barra', type: 'Pesas', category: 'Espalda', muscle: 'Dorsal' },
+            { name: 'Curl de Bíceps', type: 'Pesas', category: 'Brazos', muscle: 'Bíceps' },
+            { name: 'Press Francés', type: 'Pesas', category: 'Brazos', muscle: 'Tríceps' },
+            { name: 'Elevaciones Laterales', type: 'Pesas', category: 'Hombros', muscle: 'Deltoides' },
+            { name: 'Zancadas con Mancuernas', type: 'Pesas', category: 'Piernas', muscle: 'Cuádriceps' },
+            { name: 'Curl Martillo', type: 'Pesas', category: 'Brazos', muscle: 'Bíceps' },
+            
+            // Sin pesas
+            { name: 'Flexiones', type: 'Peso Corporal', category: 'Pecho', muscle: 'Pectoral' },
+            { name: 'Sentadillas', type: 'Peso Corporal', category: 'Piernas', muscle: 'Cuádriceps' },
+            { name: 'Dominadas', type: 'Peso Corporal', category: 'Espalda', muscle: 'Dorsal' },
+            { name: 'Fondos en Paralelas', type: 'Peso Corporal', category: 'Tríceps', muscle: 'Tríceps' },
+            { name: 'Plancha', type: 'Peso Corporal', category: 'Core', muscle: 'Abdominales' },
+            { name: 'Burpees', type: 'Peso Corporal', category: 'Full Body', muscle: 'Cuerpo completo' },
+            { name: 'Mountain Climbers', type: 'Peso Corporal', category: 'Core/Cardio', muscle: 'Core' },
+            { name: 'Zancadas', type: 'Peso Corporal', category: 'Piernas', muscle: 'Cuádriceps' },
+            { name: 'Abdominales', type: 'Peso Corporal', category: 'Core', muscle: 'Abdominales' },
+            { name: 'Jumping Jacks', type: 'Peso Corporal', category: 'Cardio', muscle: 'Cuerpo completo' }
+        ];
+
+        // Estado de la app
+        let selectedDay = 'Lunes';
+        let selectedExercises = [];
+        let routines = JSON.parse(localStorage.getItem('routines')) || {
+            'Lunes': [], 'Martes': [], 'Miércoles': [], 'Jueves': [],
+            'Viernes': [], 'Sábado': [], 'Domingo': []
+        };
+        let currentEditingExercise = null;
+        let timerInterval;
+        let timeRemaining = 0;
+        let timerRunning = false;
+
+        // PWA Installation
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            document.getElementById('installPrompt').style.display = 'flex';
+        });
+
+        function installApp() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((choiceResult) => {
+                    deferredPrompt = null;
+                    document.getElementById('installPrompt').style.display = 'none';
+                });
+            }
+        }
+
+        // Service Worker
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('data:text/javascript;base64,c2VsZi5hZGRFdmVudExpc3RlbmVyKCdpbnN0YWxsJywgZnVuY3Rpb24oZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMub3BlbigndjEnKS50aGVuKGZ1bmN0aW9uKGNhY2hlKSB7CiAgICAgIHJldHVybiBjYWNoZS5hZGRBbGwoWycvJ10pOwogICAgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcignZmV0Y2gnLCBmdW5jdGlvbihldmVudCkgewogIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKGV2ZW50LnJlcXVlc3QpLnRoZW4oZnVuY3Rpb24ocmVzcG9uc2UpIHsKICAgICAgcmV0dXJuIHJlc3BvbnNlIHx8IGZldGNoKGV2ZW50LnJlcXVlc3QpOwogICAgfSkKICApOwp9KTs=');
+        }
+
+        // Inicializar ejercicios
+        function renderExercises() {
+            const list = document.getElementById('exerciseList');
+            list.innerHTML = exercises.map((ex, i) => `
+                <div class="exercise-item" onclick="toggleExercise(${i})">
+                    <div class="exercise-info">
+                        <div class="exercise-name">${ex.name}</div>
+                        <div class="exercise-type">${ex.category}</div>
+                    </div>
+                    <span class="badge ${ex.type === 'Pesas' ? 'badge-weights' : 'badge-bodyweight'}">
+                        ${ex.type}
+                    </span>
+                </div>
+            `).join('');
+        }
+
+        function toggleExercise(index) {
+            const items = document.querySelectorAll('.exercise-item');
+            const idx = selectedExercises.indexOf(index);
+            
+            if (idx > -1) {
+                selectedExercises.splice(idx, 1);
+                items[index].classList.remove('selected');
+            } else {
+                selectedExercises.push(index);
+                items[index].classList.add('selected');
+            }
+        }
+
+        function addSelectedToRoutine() {
+            if (selectedExercises.length === 0) {
+                alert('Selecciona al menos un ejercicio');
+                return;
+            }
+
+            selectedExercises.forEach(idx => {
+                const exists = routines[selectedDay].some(ex => ex.exerciseId === idx);
+                if (!exists) {
+                    routines[selectedDay].push({
+                        exerciseId: idx,
+                        sets: 3,
+                        reps: 10,
+                        weight: null
+                    });
+                }
+            });
+
+            saveRoutines();
+            selectedExercises = [];
+            document.querySelectorAll('.exercise-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+            
+            switchTab('routines');
+            alert(`Ejercicios añadidos a ${selectedDay}`);
+        }
+
+        function renderCurrentRoutine() {
+            const container = document.getElementById('currentRoutine');
+            const dayRoutine = routines[selectedDay];
+
+            if (dayRoutine.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <h3>Sin ejercicios</h3>
+                        <p>Añade ejercicios a tu rutina</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = dayRoutine.map((exerciseConfig, i) => {
+                const ex = exercises[exerciseConfig.exerciseId];
+                const weightText = exerciseConfig.weight ? `${exerciseConfig.weight} kg` : 'Sin peso';
+                
+                return `
+                    <div class="exercise-detail">
+                        <div class="exercise-detail-header">
+                            <div class="exercise-detail-name">${ex.name}</div>
+                            <div class="exercise-detail-actions">
+                                <button class="icon-btn" onclick="editExercise(${i})">✏️ Editar</button>
+                                <button class="icon-btn" onclick="removeExercise(${i})" style="color: #EF4444;">🗑️</button>
+                            </div>
+                        </div>
+                        <div style="font-size: 13px; color: #6b7280; margin-bottom: 8px;">${ex.category}</div>
+                        <div class="exercise-detail-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">${exerciseConfig.sets}</div>
+                                <div class="stat-label">Series</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">${exerciseConfig.reps}</div>
+                                <div class="stat-label">Reps</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">${exerciseConfig.weight || '-'}</div>
+                                <div class="stat-label">Peso (kg)</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function removeExercise(index) {
+            routines[selectedDay].splice(index, 1);
+            saveRoutines();
+            renderCurrentRoutine();
+        }
+
+        function editExercise(index) {
+            currentEditingExercise = index;
+            const exerciseConfig = routines[selectedDay][index];
+            const ex = exercises[exerciseConfig.exerciseId];
+            
+            document.getElementById('modalExerciseName').textContent = ex.name;
+            document.getElementById('inputSets').value = exerciseConfig.sets;
+            document.getElementById('inputReps').value = exerciseConfig.reps;
+            document.getElementById('inputWeight').value = exerciseConfig.weight || '';
+            
+            document.getElementById('exerciseModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('exerciseModal').classList.remove('active');
+            currentEditingExercise = null;
+        }
+
+        function saveExerciseConfig() {
+            const sets = parseInt(document.getElementById('inputSets').value);
+            const reps = parseInt(document.getElementById('inputReps').value);
+            const weight = parseFloat(document.getElementById('inputWeight').value) || null;
+
+            if (!sets || sets < 1 || !reps || reps < 1) {
+                alert('Por favor, ingresa valores válidos para series y repeticiones');
+                return;
+            }
+
+            routines[selectedDay][currentEditingExercise].sets = sets;
+            routines[selectedDay][currentEditingExercise].reps = reps;
+            routines[selectedDay][currentEditingExercise].weight = weight;
+
+            saveRoutines();
+            closeModal();
+            renderCurrentRoutine();
+        }
+
+        // Cerrar modal al hacer clic fuera
+        document.getElementById('exerciseModal')?.addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        function clearDay() {
+            if (confirm(`¿Eliminar todos los ejercicios de ${selectedDay}?`)) {
+                routines[selectedDay] = [];
+                saveRoutines();
+                renderCurrentRoutine();
+            }
+        }
+
+        function selectDay(day) {
+            selectedDay = day;
+            document.querySelectorAll('.day-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            document.getElementById('currentDay').textContent = day;
+            renderCurrentRoutine();
+        }
+
+        function switchTab(tab) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            
+            event.target?.classList.add('active');
+            document.getElementById(tab).classList.add('active');
+
+            if (tab === 'routines') renderCurrentRoutine();
+            if (tab === 'exercises') renderExercises();
+        }
+
+        function saveRoutines() {
+            localStorage.setItem('routines', JSON.stringify(routines));
+        }
+
+        // Cronómetro
+        function setTimer(seconds) {
+            timeRemaining = seconds;
+            updateDisplay();
+        }
+
+        function setCustomTimer() {
+            const custom = parseInt(document.getElementById('customTime').value);
+            if (custom && custom > 0) {
+                setTimer(custom);
+                document.getElementById('customTime').value = '';
+            }
+        }
+
+        function updateDisplay() {
+            const mins = Math.floor(timeRemaining / 60);
+            const secs = timeRemaining % 60;
+            document.getElementById('timerDisplay').textContent = 
+                `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        function startTimer() {
+            if (timeRemaining === 0) {
+                alert('Establece un tiempo primero');
+                return;
+            }
+
+            if (timerRunning) {
+                pauseTimer();
+                return;
+            }
+
+            timerRunning = true;
+            document.getElementById('startBtn').textContent = 'Pausar';
+            
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                updateDisplay();
+                
+                if (timeRemaining === 0) {
+                    pauseTimer();
+                    playSound();
+                    alert('¡Descanso terminado!');
+                }
+            }, 1000);
+        }
+
+        function pauseTimer() {
+            timerRunning = false;
+            clearInterval(timerInterval);
+            document.getElementById('startBtn').textContent = 'Reanudar';
+        }
+
+        function resetTimer() {
+            pauseTimer();
+            timeRemaining = 0;
+            updateDisplay();
+            document.getElementById('startBtn').textContent = 'Iniciar';
+        }
+
+        function playSound() {
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.value = 800;
+            oscillator.type = 'sine';
+            
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.5);
+        }
+
+        // Inicializar
+        renderExercises();
+        renderCurrentRoutine();
+    </script>
+</body>
+</html>
